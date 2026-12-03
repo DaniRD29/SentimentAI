@@ -46,9 +46,10 @@ El proyecto necesita **dos procesos**: el backend (API + modelo) y el frontend (
 ### 3.1 Backend (FastAPI)
 
 ```bash
-cd D:\WARP\SentimentAI\backend
+cd backend
 py -3.12 -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate        # Windows
+# source .venv/bin/activate   # macOS/Linux
 pip install --upgrade pip
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
@@ -66,17 +67,17 @@ Documentación interactiva de la API: `http://localhost:8000/docs`.
 
 ### 3.2 Frontend (React + Vite)
 
-En otra terminal:
+En otra terminal, desde la raíz del proyecto:
 
 ```bash
-cd D:\WARP\SentimentAI
 npm install
+cp .env.example .env.local   # Windows: copy .env.example .env.local
 npm run dev
 ```
 
 Abre la URL que imprime Vite, normalmente `http://localhost:5173`.
 
-El frontend lee la URL del backend desde `.env.local`:
+El frontend lee la URL del backend desde `.env.local` (creado a partir de `.env.example`):
 
 ```env
 VITE_API_URL=http://localhost:8000
@@ -102,6 +103,7 @@ SentimentAI/
 ├─ index.html
 ├─ package.json
 ├─ vite.config.js
+├─ .env.example                  # Plantilla; copiar como .env.local
 ├─ .env.local                    # VITE_API_URL (no se sube a git)
 ├─ public/favicon.svg
 ├─ src/
