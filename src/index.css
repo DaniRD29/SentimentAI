@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #080808;
+  --color-surface: #1c1d18;
+  --color-surface-raised: #24251d;
+  --color-olive: #565847;
+  --color-olive-soft: #6f7259;
+  --color-tape: #fce300;
+  --color-cream: #d4d6c8;
+  --color-joy: #fce300;
+  --color-sadness: #6b9bd1;
+  --color-anger: #e5484d;
+
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --animate-tape: tape-slide 1.8s linear infinite;
+  --animate-fade-in: fade-in 0.4s ease both;
+  --animate-rise: rise 0.5s ease both;
+  --animate-pulse-soft: pulse-soft 1.8s ease-in-out infinite;
+}
+
+@keyframes tape-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(34px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(252, 227, 0, 0.07), transparent 42%),
+      radial-gradient(circle at 100% 8%, rgba(86, 88, 71, 0.22), transparent 38%),
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size:
+      auto,
+      auto,
+      36px 36px,
+      36px 36px;
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-tape);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tape);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-olive);
+    border-radius: 999px;
+    border: 2px solid var(--color-ink);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-olive-soft);
+  }
+}
+
+@layer components {
+  .font-trench {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 125;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .text-shadow-trench {
+    text-shadow: 3px 3px 0 var(--color-olive);
+  }
+
+  .tape-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-tape),
+      var(--color-tape) 12px,
+      var(--color-surface) 12px,
+      var(--color-surface) 24px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
