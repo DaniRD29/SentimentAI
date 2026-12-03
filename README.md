@@ -259,22 +259,66 @@ CORS_ORIGINS=https://mi-frontend.vercel.app uvicorn main:app --port 8000
 
 ## 8. Despliegue
 
-### Frontend en Vercel
+### Orden recomendado
 
-1. Sube el repositorio a GitHub.
-2. En Vercel importa el repo, Framework **Vite**, build `npm run build`, output `dist`.
-3. Define la variable `VITE_API_URL` con la URL pública del backend.
-4. Deploy.
+1. Desplegar el **backend en Render** y obtener su URL pública.
+2. Desplegar el **frontend en Vercel** con `VITE_API_URL` apuntando al backend.
+3. Añadir el dominio de Vercel a `CORS_ORIGINS` en Render.
 
-### Backend en Render / Railway
+### 8.1 Backend en Render
 
-1. Crea un servicio desde el repositorio, directorio raíz `backend`.
-2. Build: `pip install -r requirements.txt`.
-3. Start: `uvicorn main:app --host 0.0.0.0 --port $PORT`.
-4. Usa Python 3.12.
-5. Añade el dominio del frontend en `CORS_ORIGINS`.
+El repositorio incluye `render.yaml` (Blueprint) y `backend/.python-version`.
 
-> TensorFlow consume bastante memoria: usa un plan con al menos 512 MB–1 GB de RAM.
+**Opción Blueprint (automática):**
+
+1. En Render: **New → Blueprint**.
+2. Conecta el repositorio `DaniRD29/SentimentAI`.
+3. Render detecta `render.yaml` y crea el servicio `sentimentai-api`.
+4. Cuando lo pida, define `CORS_ORIGINS` (puedes dejarlo vacío y completarlo después).
+
+**Opción manual:**
+
+1. **New → Web Service** → conecta el repositorio.
+2. Root Directory: `backend`.
+3. Runtime: **Python 3**.
+4. Build Command: `pip install -r requirements.txt`.
+5. Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`.
+6. Health Check Path: `/health`.
+
+Variables de entorno:
+
+| Variable | Valor |
+| --- | --- |
+| `PYTHON_VERSION` | `3.12.10` (ya en `.python-version`) |
+| `TF_CPP_MIN_LOG_LEVEL` | `3` |
+| `CORS_ORIGINS` | Dominio de Vercel (se añade tras el primer deploy) |
+
+Copia la URL pública del backend, por ejemplo `https://sentimentai-api.onrender.com`.
+
+> TensorFlow consume bastante memoria. El plan gratuito (512 MB) puede no ser suficiente para cargar el modelo; si el servicio falla por memoria, cambia a un plan de 2 GB (Standard).
+
+### 8.2 Frontend en Vercel
+
+1. En Vercel: **Add New → Project → Import Git Repository** → `SentimentAI`.
+2. Framework Preset: **Vite**.
+3. Root Directory: `./`.
+4. Build: `npm run build` · Output: `dist`.
+5. Environment Variable: `VITE_API_URL` = URL del backend en Render.
+6. **Deploy**.
+
+Copia la URL del frontend (p. ej. `https://sentimentai.vercel.app`).
+
+### 8.3 Cerrar CORS
+
+En Render → servicio `sentimentai-api` → Environment:
+
+```text
+CORS_ORIGINS=https://sentimentai.vercel.app
+```
+
+Guarda y deja que Render redespliegue. A partir de ahí la web publicada podrá analizar frases.
+
+Cada `git push` a `main` redespliega automáticamente frontend y backend (si tienen auto-deploy activo).
 
 ---
 
