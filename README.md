@@ -43,6 +43,15 @@ npm --version
 
 El proyecto necesita **dos procesos**: el backend (API + modelo) y el frontend (interfaz).
 
+Puedes clonar el repositorio en cualquier carpeta del sistema (no depende de una ruta fija):
+
+```bash
+git clone https://github.com/DaniRD29/SentimentAI.git
+cd SentimentAI
+```
+
+Después sigue los pasos de backend y frontend desde esa carpeta. Si ya tienes el proyecto, salta directo al paso 3.1.
+
 ### 3.1 Backend (FastAPI)
 
 ```bash
