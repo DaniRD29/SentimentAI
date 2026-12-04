@@ -41,58 +41,57 @@ npm --version
 
 ## 3. Ejecutar el proyecto en local
 
-El proyecto necesita **dos procesos**: el backend (API + modelo) y el frontend (interfaz).
+### Opción rápida: usar la aplicación publicada
 
-Puedes clonar el repositorio en cualquier carpeta del sistema (no depende de una ruta fija):
+Abre [https://sentiment-ai-ruby.vercel.app/](https://sentiment-ai-ruby.vercel.app/) en el navegador. No necesitas clonar el repositorio ni instalar dependencias.
 
-```bash
+### Ejecutar en tu computadora
+
+La ejecución local necesita **dos procesos al mismo tiempo**: el backend (API + modelo) y el frontend (interfaz). En Windows, abre dos terminales de PowerShell.
+
+Clona el repositorio desde la carpeta donde quieras guardar el proyecto:
+
+```powershell
 git clone https://github.com/DaniRD29/SentimentAI.git
 cd SentimentAI
 ```
 
-Después sigue los pasos de backend y frontend desde esa carpeta. Si ya tienes el proyecto, salta directo al paso 3.1.
+Si ya lo clonaste, abre una terminal en la carpeta `SentimentAI` y continúa con los pasos siguientes.
 
-### 3.1 Backend (FastAPI)
+#### Terminal 1: backend (FastAPI)
 
-```bash
+Desde la carpeta raíz `SentimentAI`, ejecuta:
+
+```powershell
 cd backend
 py -3.12 -m venv .venv
-.venv\Scripts\activate        # Windows
-# source .venv/bin/activate   # macOS/Linux
+.\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-En macOS/Linux la activación del entorno es `source .venv/bin/activate`.
+Deja esta terminal abierta mientras uses la aplicación. La API estará disponible en `http://localhost:8000`; su documentación interactiva está en `http://localhost:8000/docs`.
 
-Comprobar que arrancó:
+Para macOS/Linux, activa el entorno con `source .venv/bin/activate` en lugar de `.\.venv\Scripts\Activate.ps1`.
 
-```bash
-curl http://localhost:8000/health
-```
+#### Terminal 2: frontend (React + Vite)
 
-Documentación interactiva de la API: `http://localhost:8000/docs`.
+Abre otra terminal en la carpeta raíz `SentimentAI` (no dentro de `backend`) y ejecuta:
 
-### 3.2 Frontend (React + Vite)
-
-En otra terminal, desde la raíz del proyecto:
-
-```bash
+```powershell
 npm install
-cp .env.example .env.local   # Windows: copy .env.example .env.local
+Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Abre la URL que imprime Vite, normalmente `http://localhost:5173`.
+Abre la URL que imprime Vite, normalmente `http://localhost:5173`. El archivo `.env.local` configura el frontend para conectarse al backend local en `http://localhost:8000`; si modificas esa URL, reinicia `npm run dev`.
 
-El frontend lee la URL del backend desde `.env.local` (creado a partir de `.env.example`):
+En macOS/Linux, sustituye el comando para copiar la configuración por `cp .env.example .env.local`.
 
-```env
-VITE_API_URL=http://localhost:8000
-```
+Para detener los servicios, pulsa `Ctrl+C` en cada terminal.
 
-Si cambias ese archivo, reinicia `npm run dev`.
+Si solo ejecutas `npm run dev`, se iniciará la interfaz, pero el análisis local necesitará que el backend también esté ejecutándose.
 
 ### Scripts del frontend
 
@@ -222,7 +221,7 @@ curl http://localhost:8000/health
   "status": "ok",
   "model": "modelo_emociones.keras",
   "vocab_size": 3000,
-  "max_length": 30,
+  "max_length": 40,
   "emotions": ["alegria", "enojo", "tristeza"]
 }
 ```
@@ -346,7 +345,3 @@ Cada `git push` a `main` redespliega automáticamente frontend y backend (si tie
 | La emoción no coincide | Respeta el mapeo `0=alegria, 1=enojo, 2=tristeza`. |
 
 ---
-
-## 10. Créditos
-
-Modelo entrenado en el cuaderno `Practica_Analisis_Sentimientos.ipynb`; el backend replica su preprocesado para mantener las predicciones consistentes.
